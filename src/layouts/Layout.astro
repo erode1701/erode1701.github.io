@@ -565,3 +565,78 @@ if (window.swup) {
 	document.addEventListener("swup:enable", setup)
 }
 </script>
+
+<script>
+// Global delegated handler for /methodology/ tabs & copy button so Swup client-side navigation works without reload
+function legacyCopyText(text: string): boolean {
+	try {
+		const ta = document.createElement("textarea");
+		ta.value = text;
+		ta.style.position = "fixed";
+		ta.style.opacity = "0";
+		document.body.appendChild(ta);
+		ta.select();
+		const ok = document.execCommand("copy");
+		ta.remove();
+		return ok;
+	} catch {
+		return false;
+	}
+}
+
+function markMethodologyCopied(btn: HTMLElement, ok: boolean) {
+	const original = btn.innerHTML;
+	btn.innerHTML = "";
+	const label = document.createElement("span");
+	label.textContent = ok ? "已复制 ✓" : "复制失败，请手动复制";
+	btn.appendChild(label);
+	setTimeout(() => {
+		btn.innerHTML = original;
+		btn.removeAttribute("data-copy-done");
+	}, 1500);
+}
+
+function activateMethodologyTab(key: string) {
+	document.querySelectorAll<HTMLButtonElement>("[data-mtab]").forEach((t) => {
+		const on = t.getAttribute("data-mtab") === key;
+		t.setAttribute("aria-selected", String(on));
+		t.classList.toggle("bg-[var(--primary)]", on);
+		t.classList.toggle("text-white", on);
+		t.classList.toggle("bg-black/5", !on);
+		t.classList.toggle("text-black/50", !on);
+		t.classList.toggle("dark:bg-white/10", !on);
+		t.classList.toggle("dark:text-white/50", !on);
+		t.classList.toggle("hover:bg-black/10", !on);
+		t.classList.toggle("dark:hover:bg-white/20", !on);
+	});
+	document.querySelectorAll<HTMLElement>("[data-mpanel]").forEach((p) => {
+		p.hidden = p.getAttribute("data-mpanel") !== key;
+	});
+}
+
+if (!(window as unknown as { __methodologyBound?: boolean }).__methodologyBound) {
+	(window as unknown as { __methodologyBound?: boolean }).__methodologyBound = true;
+	document.addEventListener("click", (e) => {
+		const target = e.target;
+		if (!(target instanceof HTMLElement)) return;
+		const tab = target.closest<HTMLElement>("[data-mtab]");
+		if (tab) {
+			activateMethodologyTab(tab.getAttribute("data-mtab") ?? "");
+			return;
+		}
+		const btn = target.closest<HTMLElement>("[data-copy-methodology]");
+		if (!btn) return;
+		const text = btn.getAttribute("data-copy-text");
+		if (!text) return;
+		btn.setAttribute("data-copy-done", "");
+		if (navigator.clipboard && navigator.clipboard.writeText) {
+			navigator.clipboard
+				.writeText(text)
+				.then(() => markMethodologyCopied(btn, true))
+				.catch(() => markMethodologyCopied(btn, legacyCopyText(text)));
+		} else {
+			markMethodologyCopied(btn, legacyCopyText(text));
+		}
+	});
+}
+</script>
