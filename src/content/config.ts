@@ -22,18 +22,6 @@ const postsCollection = defineCollection({
 const specCollection = defineCollection({
 	schema: z.object({}),
 });
-const methodologyCollection = defineCollection({
-	schema: z.object({
-		title: z.string(),
-		episode: z.string().optional().default(""),
-		oneLiner: z.string().optional().default(""),
-		categories: z.array(z.string()).optional().default([]),
-		tags: z.array(z.string()).optional().default([]),
-		maoxuanRef: z.string().optional().default(""),
-		sourceFile: z.string().optional().default(""),
-		published: z.date(),
-	}),
-});
 const projectsCollection = defineCollection({
 	schema: z.object({
 		title: z.string(),
@@ -58,6 +46,5 @@ const projectsCollection = defineCollection({
 export const collections = {
 	posts: postsCollection,
 	spec: specCollection,
-	methodology: methodologyCollection,
 	projects: projectsCollection,
 };

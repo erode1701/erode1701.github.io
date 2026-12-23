@@ -11,9 +11,9 @@ highlights:
   - AI 能力开放：内置智谱 GLM、DeepSeek 快速填入，支持任意 OpenAI 兼容接口，用户自带 Key
 links:
   - name: GitHub 仓库
-    url: https://github.com/JiqingJiang/Keep_Accounts
+    url: https://github.com/erode1701/Keep_Accounts
   - name: APK 下载
-    url: https://github.com/JiqingJiang/Keep_Accounts/releases
+    url: https://github.com/erode1701/Keep_Accounts/releases
 order: 2
 ---
 
@@ -46,7 +46,7 @@ order: 2
 
 ## 收获与成果
 
-**成果**：一个下午从想法到可安装的 App，APK 已发布 [Releases](https://github.com/JiqingJiang/Keep_Accounts/releases)，我自己日常在用，项目完整开源。
+**成果**：一个下午从想法到可安装的 App，APK 已发布 [Releases](https://github.com/erode1701/Keep_Accounts/releases)，我自己日常在用，项目完整开源。
 
 **这次实验验证了两件事**：
 

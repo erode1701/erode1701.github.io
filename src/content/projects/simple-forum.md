@@ -11,7 +11,7 @@ highlights:
   - JWT 无状态认证 + RESTful API 设计，前后端完全分离
 links:
   - name: GitHub 仓库
-    url: https://github.com/JiqingJiang/simple-forum
+    url: https://github.com/erode1701/simple-forum
 order: 3
 ---
 

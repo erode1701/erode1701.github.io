@@ -12,4 +12,4 @@
 
 这个博客是我记录自己的地方，做了什么、想明白了什么，都记下来。做过的东西在[作品集](/portfolio/)里，整理出来的提问框架在[方法论](/methodology/)页。
 
-想交流的话：[GitHub](https://github.com/JiqingJiang/) · [Email](mailto:erode1701@qq.com)。随便逛。
+想交流的话：[GitHub](https://github.com/erode1701/) · [Email](mailto:erode1701@qq.com)。随便逛。

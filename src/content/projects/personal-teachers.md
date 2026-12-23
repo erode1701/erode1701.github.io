@@ -13,7 +13,7 @@ highlights:
   - 完整管理后台：用户 / 模型 / 邮箱池 / 推送监控
 links:
   - name: GitHub 仓库
-    url: https://github.com/JiqingJiang/PersonalTeachers
+    url: https://github.com/erode1701/PersonalTeachers
   - name: 在线体验
     url: http://erode.site
 order: 1
@@ -26,7 +26,7 @@ order: 1
 我觉得我自己的经历有限，视角单一，但是太阳底下没有新鲜事，很多事情都有人经历过，我完全可以让AI模拟前人先辈的视角来辅助我拓宽视角，带我站在更多的角度看问题，别让恐惧迷茫吓死当下脆弱的自己。这些先辈的视角组成了我后来PersonalTeachers的导师池。
 
 然后那段时间，我时常问自己，人生的意义是什么？人活着是为了什么？我想了很多很多，然后结合AI，我整理出来了60个人生关键词。
-![1792302999235](./image/personal-teachers/1792302999235.png)
+![1792302999235](./image/personal-teachers/1792302999235.webp)
 
 于是我写了一段给Gemini的指令，每一个会话都会预先植入。提示词内容如下：
 
@@ -71,8 +71,8 @@ order: 1
 项目上线（[erode.site](http://erode.site)），累计服务 30 位真实用户，稳定运行至服务器到期，开源在 GitHub（Apache 2.0 协议）。
 
 贴几个图看看效果：
-![1792303563236](./image/personal-teachers/1792303563236.png)
-![1792303636186](./image/personal-teachers/1792303636186.png)
+![1792303563236](./image/personal-teachers/1792303563236.webp)
+![1792303636186](./image/personal-teachers/1792303636186.webp)
 这个项目展示页面是用哪个frontend Designe搞的，我感觉还挺好看。
 
 ![1792303692447](./image/personal-teachers/1792303692447.png)

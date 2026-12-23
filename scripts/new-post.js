@@ -20,6 +20,9 @@ Usage: npm run new-post -- <filename>`)
   process.exit(1) // Terminate the script and return error code 1
 }
 
+const dateStr = getDate()
+const year = dateStr.slice(0, 4)
+
 let fileName = args[0]
 
 // Add .md extension if not present
@@ -28,8 +31,13 @@ if (!fileExtensionRegex.test(fileName)) {
   fileName += ".md"
 }
 
-const targetDir = "./src/content/posts/"
-const fullPath = path.join(targetDir, fileName)
+const baseName = path.basename(fileName)
+const datedName = /^\d{4}-\d{2}-\d{2}-/.test(baseName)
+  ? baseName
+  : `${dateStr}-${baseName}`
+
+const targetDir = path.join("./src/content/posts", year)
+const fullPath = path.join(targetDir, datedName)
 
 if (fs.existsSync(fullPath)) {
   console.error(`Error: File ${fullPath} already exists `)
@@ -39,21 +47,21 @@ if (fs.existsSync(fullPath)) {
 // recursive mode creates multi-level directories
 const dirPath = path.dirname(fullPath)
 if (!fs.existsSync(dirPath)) {
-    fs.mkdirSync(dirPath, { recursive: true })
+  fs.mkdirSync(dirPath, { recursive: true })
 }
 
 const content = `---
 title: ${args[0]}
-published: ${getDate()}
+published: ${dateStr}
 description: ''
 image: ''
 tags: []
 category: ''
-draft: false 
+draft: false
 lang: ''
 ---
 `
 
-fs.writeFileSync(path.join(targetDir, fileName), content)
+fs.writeFileSync(fullPath, content)
 
 console.log(`Post ${fullPath} created`)
